@@ -44,7 +44,7 @@ export function Options({ isConfirmDialogOpen, setIsConfirmDialogOpen }: Options
     const navigate = useNavigate();
 
     const buttonMetadatas: ButtonsMetadata[] = [
-        { label: "AbOut", action: () => navigate("/about"), offset: "translate-x-5" },
+        { label: "AbOut", action: () => navigate("/about"), offset: "translate-x-3" },
         { label: "SkiLls", action: () => navigate("/skills"), offset: "-translate-x-10" },
         { label: "ProJecTs", action: () => navigate("/projects"), offset: "-translate-x-32" },
         { label: "ConTact", action: () => navigate("/contact"), offset: "-translate-x-14" },
@@ -109,7 +109,7 @@ export function Options({ isConfirmDialogOpen, setIsConfirmDialogOpen }: Options
                             <span
                                 style={{
                                     display: "inline-block",
-                                    WebkitTextStrokeWidth: "35px",
+                                    WebkitTextStrokeWidth: "32px",
                                     WebkitTextStrokeColor: "var(--persona-black)",
                                     WebkitTextFillColor: "transparent",
                                     paintOrder: "stroke fill",
@@ -191,6 +191,15 @@ function Foreground({ isConfirmDialogOpen, setIsConfirmDialogOpen }: ForegroundP
                             Select
                         </StrokedText>
                     </div>
+                </div>
+
+                <div
+                    className="absolute text-9xl top-[73%] left-[41.5%] -rotate-12 select-none text-transparent bg-clip-text"
+                    style={{
+                        backgroundImage: "linear-gradient(-59.9deg, var(--persona-light-grey) 81%, #000 19.2%)"
+                    }}
+                >
+                    UtkarSh
                 </div>
             </div>
         </div>

@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, type Dispatch, type SetStateAction } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import Flashy from "./Flashy";
-import SafeDial from "./SafeDial";
+import SafeDial from "./Animation/SafeDial";
 
 export type ConfirmOption = {
     label: string,

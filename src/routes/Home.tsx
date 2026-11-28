@@ -1,7 +1,7 @@
 import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import StrokedText from "../components/StrokedText";
 import { useNavigate } from "react-router";
-import StarBackground from "../components/StarBackground";
+import Star from "../components/Animation/ConcentricShapeBackgrounds/Star";
 import Flashy from "../components/Flashy";
 import { type Dispatch, type SetStateAction } from "react";
 import Confirm, { type ConfirmOption } from "../components/Confirm";
@@ -10,15 +10,15 @@ function Background() {
     return (
         <>
             {/* Stars */}
-            {/* <div
+            <div
                 className="w-full absolute aspect-video overflow-hidden"
                 style={{ mask: "linear-gradient(-71.8deg, #fff 49.5%, transparent 0) top right" }}
             >
-                <StarBackground />
-            </div> */}
+                <Star />
+            </div>
 
             {/* Art */}
-            <div className="w-full absolute aspect-video grid place-items-center">
+            <div className="w-full absolute aspect-video grid place-items-center brightness-111">
                 <img src="./removed.png" className="object-cover w-full" alt="" />
             </div>
         </>
@@ -84,7 +84,7 @@ export function Options({ isConfirmDialogOpen, setIsConfirmDialogOpen }: Options
     return (
         <div
             ref={containerRef}
-            className="relative h-full w-full select-none"
+            className="relative h-full w-full select-none  text-7xl"
             tabIndex={0} // Make this element focusable in order to capture key down events
             onKeyDown={handleKeyDown}
         >
@@ -163,8 +163,8 @@ type ForegroundProps = {
 
 function Foreground({ isConfirmDialogOpen, setIsConfirmDialogOpen }: ForegroundProps) {
     return (
-        <div 
-            className="w-full h-full overflow-hidden absolute grid place-items-center font-[Expose] text-7xl"
+        <div
+            className="w-full h-full overflow-hidden absolute grid place-items-center font-[Expose]"
         >
             <div className="relative grid w-full h-full">
                 <Options isConfirmDialogOpen={isConfirmDialogOpen} setIsConfirmDialogOpen={setIsConfirmDialogOpen} />
@@ -194,7 +194,7 @@ function Foreground({ isConfirmDialogOpen, setIsConfirmDialogOpen }: ForegroundP
                 </div>
 
                 <div
-                    className="absolute text-9xl top-[73%] left-[41.5%] -rotate-12 select-none text-transparent bg-clip-text"
+                    className="absolute text-9xl top-[73%] left-[41.5%] -rotate-12 select-none text-transparent bg-clip-text brightness-111"
                     style={{
                         backgroundImage: "linear-gradient(-59.9deg, var(--persona-light-grey) 81%, #000 19.2%)"
                     }}
@@ -210,16 +210,16 @@ export default function Home() {
     const [isConfirmDialogOpen, setIsConfirmDialogOpen] = useState(false);
 
     const options: ConfirmOption[] = [
-        { 
-            label: "Yes", 
+        {
+            label: "Yes",
             action: () => {
                 window.open("/Utkarsh_Kumar_Frontend_Developer_Resume.pdf", "_blank", "noopener,noreferrer");
                 setIsConfirmDialogOpen(false);
             }
         },
-        { 
-            label: "No", 
-            action: () => setIsConfirmDialogOpen(value => !value) 
+        {
+            label: "No",
+            action: () => setIsConfirmDialogOpen(value => !value)
         }
     ];
 

@@ -1,7 +1,7 @@
 
 import { useState, type AnimationEvent } from "react";
 
-type StarAnimationProps = {
+export type ConcentricShapeAnimationProps = {
     polygonID: string,
     clipPath: string,
     direction?: "inwards" | "outwards",
@@ -21,7 +21,7 @@ export default function ({
     dark = "var(--persona-black)",
     className = "",
 
-}: StarAnimationProps) {
+}: ConcentricShapeAnimationProps) {
     // SVG has no z-index, so the star that just wrapped has to change position in the DOM:
     // inwards it is now the largest (bottom), outwards it is now the smallest (top).
     function handleIteration(event: AnimationEvent<SVGGElement>) {
@@ -43,7 +43,7 @@ export default function ({
 
     return (
         <div
-            className={"absolute bg-green-600 " + className}
+            className={"absolute " + className}
             style={{ clipPath: clipPath }}
         >
             <svg viewBox="0 0 500 500" className="h-full w-full">
@@ -66,7 +66,7 @@ export default function ({
                                     // animationPlayState: "paused",
                                     fill: i % 2 === 0 ? dark : light,
                                     transformOrigin: "center",
-                                    animation: `shrink-${direction} ${ITERATION_DURATION_MS}ms linear infinite `,
+                                    animation: `shrink-${direction} ${ITERATION_DURATION_MS}ms linear infinite paused`,
                                     animationDelay: `${-(slot / NUMBER_OF_STAR_SPRITES) * ITERATION_DURATION_MS}ms`,
                                 }}
                             />

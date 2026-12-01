@@ -1,7 +1,8 @@
 import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import StrokedText from "../components/StrokedText";
 import { useNavigate } from "react-router";
-import Star from "../components/Animation/ConcentricShapeBackgrounds/Star";
+import ConcentricStarAnimationBackground from "../components/Animation/ConcentricShapeBackgrounds/Star";
+import ConcentricMixedAnimationBackground from "../components/Animation/ConcentricShapeBackgrounds/Mixed";
 import Flashy from "../components/Flashy";
 import { type Dispatch, type SetStateAction } from "react";
 import Confirm, { type ConfirmOption } from "../components/Confirm";
@@ -14,13 +15,14 @@ function Background() {
                 className="w-full absolute aspect-video overflow-hidden"
                 style={{ mask: "linear-gradient(-71.8deg, #fff 49.5%, transparent 0) top right" }}
             >
-                <Star />
+                {/* <ConcentricStarAnimationBackground /> */}
+                <ConcentricMixedAnimationBackground />
             </div>
 
             {/* Art */}
-            <div className="w-full absolute aspect-video grid place-items-center brightness-111">
+            {/* <div className="w-full absolute aspect-video grid place-items-center brightness-111">
                 <img src="./removed.png" className="object-cover w-full" alt="" />
-            </div>
+            </div> */}
         </>
     )
 }
@@ -226,7 +228,7 @@ export default function Home() {
     return (
         <>
             <Background />
-            <Foreground isConfirmDialogOpen={isConfirmDialogOpen} setIsConfirmDialogOpen={setIsConfirmDialogOpen} />
+            {/* <Foreground isConfirmDialogOpen={isConfirmDialogOpen} setIsConfirmDialogOpen={setIsConfirmDialogOpen} /> */}
             <Confirm isOpen={isConfirmDialogOpen} setIsOpen={setIsConfirmDialogOpen} options={options} />
         </>
     )

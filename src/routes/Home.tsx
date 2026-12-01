@@ -38,6 +38,8 @@ type OptionsProps = {
     setIsConfirmDialogOpen: Dispatch<SetStateAction<boolean>>
 }
 
+// const popTransition = "block origin-center transition-transform duration-200 ease-[cubic-bezier(0.33,3,0.66,1)]";
+
 export function Options({ isConfirmDialogOpen, setIsConfirmDialogOpen }: OptionsProps) {
     const containerRef = useRef<HTMLDivElement>(null);
     const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -91,6 +93,36 @@ export function Options({ isConfirmDialogOpen, setIsConfirmDialogOpen }: Options
             onKeyDown={handleKeyDown}
         >
             {/* 
+              * This is the second text stroke layer; which does NOT pop-out with
+              * the option to maintain a solid background behind text.
+              */}
+            <div
+                aria-hidden="true"
+                className="absolute inset-0 pointer-events-none"
+            >
+                <div className="absolute leading-[0.89] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-(--persona-white)">
+                    {buttonMetadatas.map((item, i) => (
+                        <div
+                            key={item.label}
+                            className={item.offset}
+                        >
+                            <span
+                                style={{
+                                    display: "inline-block",
+                                    WebkitTextStrokeWidth: "32px",
+                                    WebkitTextStrokeColor: "var(--persona-black)",
+                                    WebkitTextFillColor: "transparent",
+                                    paintOrder: "stroke fill",
+                                }}
+                            >
+                                {item.label}
+                            </span>
+                        </div>
+                    ))}
+                </div>
+            </div>
+
+            {/* 
               * This is the text stroke layer; we are not using StrokedText component 
               * here because we dont want the stroke layer to come over text layer.
               */}
@@ -103,9 +135,9 @@ export function Options({ isConfirmDialogOpen, setIsConfirmDialogOpen }: Options
                         <div
                             key={item.label}
                             className={[
-                                "block origin-center transition-transform duration-150",
+                                "block origin-center transition-transform duration-170 ease-[cubic-bezier(0.34,3,0.64,1)]",
                                 item.offset,
-                                i === currentButtonIndex ? "scale-[1.2]" : "scale-100",
+                                i === currentButtonIndex ? "scale-[1.2] -rotate-2" : "scale-100 rotate-0",
                             ].join(" ")}
                         >
                             <span
@@ -132,9 +164,9 @@ export function Options({ isConfirmDialogOpen, setIsConfirmDialogOpen }: Options
                         onMouseEnter={() => setCurrentButtonIndex(i)}
                         onClick={(event) => handleButtonClick(event, i)}
                         className={[
-                            "block cursor-pointer origin-center transition-transform duration-150",
+                            "block origin-center transition-transform duration-170 ease-[cubic-bezier(0.34,3,0.64,1)]",
                             item.offset,
-                            i === currentButtonIndex ? "scale-[1.2]" : "scale-100",
+                            i === currentButtonIndex ? "scale-[1.2] -rotate-2" : "scale-100 rotate-0",
                         ].join(" ")}
                     >
                         {/* {item.label} */}

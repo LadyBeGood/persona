@@ -14,6 +14,10 @@ type FlashyProps = {
     jitter?: number | { x: number; y: number };
     /** Stretch the shape relative to its children's box. */
     scale?: [x: number, y: number];
+    /** Multiplier applied to `scale` at the instant the effect turns on, easing back to normal. */
+    pop?: [x: number, y: number];
+    /** Time (ms) for the pop to settle. */
+    popDuration?: number;
     /** Rotation in degrees. */
     rotate?: number;
     /** Draw the shapes behind or on top of the children. */
@@ -64,6 +68,8 @@ function Flashy({
     duration = 120,
     jitter = 20,
     scale = [1, 1],
+    pop = [1, 1],
+    popDuration = 180,
     rotate = 0,
     layer = "behind",
     shapeBlendMode,
@@ -72,11 +78,31 @@ function Flashy({
     paused = false,
     className = "",
 }: FlashyProps) {
+    const svgRef = useRef<SVGSVGElement>(null);
     const polygons = useRef<(SVGPolygonElement | null)[]>([]);
     const state = useRef<AnimState | null>(null);
 
     const { x: jx, y: jy } = typeof jitter === "number" ? { x: jitter, y: jitter } : jitter;
     const shapeCount = colors.length;
+
+    const [sx, sy] = scale;
+    const [px, py] = pop;
+
+    useEffect(() => {
+        const el = svgRef.current;
+        if (!active || !el || prefersReducedMotion()) return;
+        if (px === 1 && py === 1) return;
+
+        const base = `rotate(${rotate}deg)`;
+        const animation = el.animate(
+            [
+                { transform: `${base} scale(${sx * px}, ${sy * py})` },
+                { transform: `${base} scale(${sx}, ${sy})` },
+            ],
+            { duration: popDuration, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+        );
+        return () => animation.cancel();
+    }, [active, rotate, sx, sy, px, py, popDuration]);
 
     useEffect(() => {
         state.current = null;
@@ -124,6 +150,7 @@ function Flashy({
         <span className={`relative inline-block ${behind ? "isolate" : ""} ${className}`}>
             {active && (
                 <svg
+                    ref={svgRef}
                     viewBox="0 0 100 100"
                     preserveAspectRatio="none"
                     aria-hidden

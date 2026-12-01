@@ -4,7 +4,7 @@ const polygonID = "#square-shape";
 const clipPath = "rect(8.4% 91.6% 91.6% 8.4%)";
 
 export function ConcentricSquareAnimation(props: Partial<ConcentricShapeAnimationProps>) {
-    return <ConcentricShapeAnimation polygonID={polygonID} clipPath={clipPath} {...props} />
+    return <ConcentricShapeAnimation count={8} polygonID={polygonID} clipPath={clipPath} {...props} />
 }
 
 export default function () {

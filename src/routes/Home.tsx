@@ -20,7 +20,7 @@ function Background() {
             </div>
 
             {/* Art */}
-            <div className="w-full absolute aspect-video grid place-items-center brightness-111">
+            <div className="w-full absolute aspect-video grid place-items-center">
                 <img src="./removed.png" className="object-cover w-full" alt="" />
             </div>
         </>
@@ -30,7 +30,8 @@ function Background() {
 type ButtonsMetadata = {
     label: string,
     action: () => void,
-    offset: string,
+    translate: string,
+    rotate: string,
 };
 
 type OptionsProps = {
@@ -40,6 +41,8 @@ type OptionsProps = {
 
 // const popTransition = "block origin-center transition-transform duration-200 ease-[cubic-bezier(0.33,3,0.66,1)]";
 
+
+
 export function Options({ isConfirmDialogOpen, setIsConfirmDialogOpen }: OptionsProps) {
     const containerRef = useRef<HTMLDivElement>(null);
     const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -48,11 +51,11 @@ export function Options({ isConfirmDialogOpen, setIsConfirmDialogOpen }: Options
     const navigate = useNavigate();
 
     const buttonMetadatas: ButtonsMetadata[] = [
-        { label: "AbOut", action: () => navigate("/about"), offset: "translate-x-3" },
-        { label: "SkiLls", action: () => navigate("/skills"), offset: "-translate-x-10" },
-        { label: "ProJecTs", action: () => navigate("/projects"), offset: "-translate-x-32" },
-        { label: "ConTact", action: () => navigate("/contact"), offset: "-translate-x-14" },
-        { label: "RéSuMé", action: () => setIsConfirmDialogOpen(true), offset: "-translate-x-26" },
+        { label: "AbOut",    action: () => navigate("/about"),            translate: "translate-x-3"  , rotate: "-rotate-6" },
+        { label: "SkiLls",   action: () => navigate("/skills"),           translate: "-translate-x-10", rotate: "rotate-5" },
+        { label: "ProJecTs", action: () => navigate("/projects"),         translate: "-translate-x-32", rotate: "-rotate-4" },
+        { label: "ConTact",  action: () => navigate("/contact"),          translate: "-translate-x-14", rotate: "rotate-5" },
+        { label: "RéSuMé",   action: () => setIsConfirmDialogOpen(true),  translate: "-translate-x-26", rotate: "-rotate-6" },
     ];
 
     useEffect(() => {
@@ -67,14 +70,26 @@ export function Options({ isConfirmDialogOpen, setIsConfirmDialogOpen }: Options
 
 
     function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+        const count = buttonMetadatas.length;
+
         switch (event.key) {
             case "ArrowDown":
                 event.preventDefault();
-                setCurrentButtonIndex((current) => (current + 1) % buttonMetadatas.length);
+                setCurrentButtonIndex((current) => {
+                    if (current >= count - 1) {
+                        return event.repeat ? current : 0;
+                    }
+                    return current + 1;
+                });
                 break;
             case "ArrowUp":
                 event.preventDefault();
-                setCurrentButtonIndex((current) => (current - 1 + buttonMetadatas.length) % buttonMetadatas.length);
+                setCurrentButtonIndex((current) => {
+                    if (current <= 0) {
+                        return event.repeat ? current : count - 1;
+                    }
+                    return current - 1;
+                });
                 break;
             case " ":
             case "Enter": {
@@ -102,9 +117,10 @@ export function Options({ isConfirmDialogOpen, setIsConfirmDialogOpen }: Options
             >
                 <div className="absolute leading-[0.89] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-(--persona-white)">
                     {buttonMetadatas.map((item, i) => (
-                        <div
+                        <button
+                            disabled={true}
                             key={item.label}
-                            className={item.offset}
+                            className={`block ${item.translate}`}
                         >
                             <span
                                 style={{
@@ -117,7 +133,7 @@ export function Options({ isConfirmDialogOpen, setIsConfirmDialogOpen }: Options
                             >
                                 {item.label}
                             </span>
-                        </div>
+                        </button>
                     ))}
                 </div>
             </div>
@@ -130,14 +146,15 @@ export function Options({ isConfirmDialogOpen, setIsConfirmDialogOpen }: Options
                 aria-hidden="true"
                 className="absolute inset-0 pointer-events-none"
             >
-                <div className="absolute leading-[0.89] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-(--persona-white)">
+                <div className="absolute leading-[0.89] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
                     {buttonMetadatas.map((item, i) => (
-                        <div
+                        <button
+                            disabled={true}
                             key={item.label}
                             className={[
                                 "block origin-center transition-transform duration-175 ease-[cubic-bezier(0.34,2.2,0.64,1)]",
-                                item.offset,
-                                i === currentButtonIndex ? "scale-[1.2] -rotate-2" : "scale-100 rotate-0",
+                                item.translate,
+                                i === currentButtonIndex ? `scale-[1.4] ${item.rotate}` : "scale-100 rotate-0",
                             ].join(" ")}
                         >
                             <span
@@ -151,7 +168,7 @@ export function Options({ isConfirmDialogOpen, setIsConfirmDialogOpen }: Options
                             >
                                 {item.label}
                             </span>
-                        </div>
+                        </button>
                     ))}
                 </div>
             </div>
@@ -165,8 +182,8 @@ export function Options({ isConfirmDialogOpen, setIsConfirmDialogOpen }: Options
                         onClick={(event) => handleButtonClick(event, i)}
                         className={[
                             "block origin-center transition-transform duration-175 ease-[cubic-bezier(0.34,2.2,0.64,1)]",
-                            item.offset,
-                            i === currentButtonIndex ? "scale-[1.2] -rotate-2" : "scale-100 rotate-0",
+                            item.translate,
+                            i === currentButtonIndex ? `scale-[1.4] ${item.rotate} relative z-1` : "scale-100 rotate-0"
                         ].join(" ")}
                     >
                         <Flashy
@@ -174,14 +191,16 @@ export function Options({ isConfirmDialogOpen, setIsConfirmDialogOpen }: Options
                             colors={["#ff0022", "#1cfeff"]}
                             jitter={{ x: 30, y: 40 }}
                             scale={[1.5, 1]}
-                            pop={[2.5, 0.3]}
+                            pop={[2.5, 0.25]}
                             popDuration={100}
                             layer="over"
                             shapeBlendMode="multiply"
                             blendMode="difference"
                             paused={isConfirmDialogOpen}
                         >
-                            {item.label}
+                            <StrokedText strokeColors={["var(--persona-black)"]} strokeWidths={["15px"]}>
+                                {item.label}
+                            </StrokedText>
                         </Flashy>
                     </button>
                 ))}
@@ -206,7 +225,7 @@ function Foreground({ isConfirmDialogOpen, setIsConfirmDialogOpen }: ForegroundP
 
                 <div className="absolute text-4xl text-(--persona-white) right-15 bottom-5 flex gap-10">
                     <div className="flex gap-4">
-                        <div className="bg-black outline-white outline-3 p-1.75">
+                        <div className="bg-black outline-(--persona-white) outline-3 p-1.75">
                             {/* ↑↓ */}
                             <svg className="rotate-90" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24" width="24" fill="currentColor"><path d="M7,21L2,16l5-5l1.43,1.4L5.83,15H21v2H5.83l2.6,2.6L7,21Zm10-8l-1.42-1.4L18.18,9H3V7H18.18l-2.6-2.6L17,3l5,5l-5,5Z" /></svg>
                         </div>
@@ -217,7 +236,7 @@ function Foreground({ isConfirmDialogOpen, setIsConfirmDialogOpen }: ForegroundP
                     </div>
 
                     <div className="flex gap-4">
-                        <div className="bg-black outline-white outline-3 p-1.75  right-37">
+                        <div className="bg-black outline-(--persona-white) outline-3 p-1.75  right-37">
                             {/* ␣ */}
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="currentColor"><path d="M4,15V9H6v4H18V9h2v6H4Z" /></svg>
                         </div>
@@ -229,7 +248,7 @@ function Foreground({ isConfirmDialogOpen, setIsConfirmDialogOpen }: ForegroundP
                 </div>
 
                 <div
-                    className="absolute text-9xl top-[73%] left-[41.5%] -rotate-12 select-none text-transparent bg-clip-text brightness-111"
+                    className="absolute text-[200px] top-[60%] left-[40.75%] rotate-[-12.5deg] select-none text-transparent bg-clip-text"
                     style={{
                         backgroundImage: "linear-gradient(-59.9deg, var(--persona-light-grey) 81%, #000 19.2%)"
                     }}

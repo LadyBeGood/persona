@@ -7,20 +7,20 @@ export type ConcentricShapeAnimationProps = {
     direction?: "inwards" | "outwards",
     light?: string,
     dark?: string,
+    duration?: number,
+    count?: number,
     className?: string,
 };
-
-const ITERATION_DURATION_MS = 6000;
-const NUMBER_OF_STAR_SPRITES = 6;
 
 export default function ({
     polygonID,
     clipPath,
     direction = "outwards",
-    light = "#e7e7e7",
+    light = "var(--persona-light-grey)",
     dark = "var(--persona-black)",
+    duration = 6000,
+    count = 6,
     className = "",
-
 }: ConcentricShapeAnimationProps) {
     // SVG has no z-index, so the star that just wrapped has to change position in the DOM:
     // inwards it is now the largest (bottom), outwards it is now the smallest (top).
@@ -38,7 +38,7 @@ export default function ({
         else group.append(svg);
 
         const restarted = svg.getAnimations()[0];
-        if (restarted) restarted.currentTime = progress * ITERATION_DURATION_MS;
+        if (restarted) restarted.currentTime = progress * duration;
     }
 
     return (
@@ -49,14 +49,14 @@ export default function ({
             <svg viewBox="0 0 500 500" className="h-full w-full">
                 {/* key remounts the group on direction change, since the DOM order was changed by hand */}
                 <g key={direction} onAnimationIteration={handleIteration}>
-                    {Array.from({ length: NUMBER_OF_STAR_SPRITES }, (_, i) => {
+                    {Array.from({ length: count }, (_, i) => {
                         // Negative delays start each star partway through its cycle.
                         // Index 0 is painted first (bottom), so it needs the lowest phase
                         // inwards (largest) and the highest phase outwards (also largest).
                         const slot =
                             direction === "inwards"
                                 ? i
-                                : NUMBER_OF_STAR_SPRITES - 1 - i;
+                                : count - 1 - i;
 
                         return (
                             <use
@@ -66,8 +66,8 @@ export default function ({
                                     // animationPlayState: "paused",
                                     fill: i % 2 === 0 ? dark : light,
                                     transformOrigin: "center",
-                                    animation: `shrink-${direction} ${ITERATION_DURATION_MS}ms linear infinite `,
-                                    animationDelay: `${-(slot / NUMBER_OF_STAR_SPRITES) * ITERATION_DURATION_MS}ms`,
+                                    animation: `shrink-${direction} ${duration}ms linear infinite `,
+                                    animationDelay: `${-(slot / count) * duration}ms`,
                                 }}
                             />
                         );

@@ -4,7 +4,7 @@ const polygonID = "#circle-shape";
 const clipPath = "circle(41.6%)";
 
 export function ConcentricCircleAnimation(props: Partial<ConcentricShapeAnimationProps>) {
-    return <ConcentricShapeAnimation polygonID={polygonID} clipPath={clipPath} {...props} />
+    return <ConcentricShapeAnimation count={8} polygonID={polygonID} clipPath={clipPath} {...props} />
 }
 
 export default function () {

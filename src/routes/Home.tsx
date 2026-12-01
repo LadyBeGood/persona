@@ -70,11 +70,11 @@ export function Options({ isConfirmDialogOpen, setIsConfirmDialogOpen }: Options
         switch (event.key) {
             case "ArrowDown":
                 event.preventDefault();
-                setCurrentButtonIndex((current) => Math.min(current + 1, buttonMetadatas.length - 1));
+                setCurrentButtonIndex((current) => (current + 1) % buttonMetadatas.length);
                 break;
             case "ArrowUp":
                 event.preventDefault();
-                setCurrentButtonIndex((current) => Math.max(current - 1, 0));
+                setCurrentButtonIndex((current) => (current - 1 + buttonMetadatas.length) % buttonMetadatas.length);
                 break;
             case " ":
             case "Enter": {
@@ -135,7 +135,7 @@ export function Options({ isConfirmDialogOpen, setIsConfirmDialogOpen }: Options
                         <div
                             key={item.label}
                             className={[
-                                "block origin-center transition-transform duration-170 ease-[cubic-bezier(0.34,3,0.64,1)]",
+                                "block origin-center transition-transform duration-175 ease-[cubic-bezier(0.34,2.2,0.64,1)]",
                                 item.offset,
                                 i === currentButtonIndex ? "scale-[1.2] -rotate-2" : "scale-100 rotate-0",
                             ].join(" ")}
@@ -164,17 +164,18 @@ export function Options({ isConfirmDialogOpen, setIsConfirmDialogOpen }: Options
                         onMouseEnter={() => setCurrentButtonIndex(i)}
                         onClick={(event) => handleButtonClick(event, i)}
                         className={[
-                            "block origin-center transition-transform duration-170 ease-[cubic-bezier(0.34,3,0.64,1)]",
+                            "block origin-center transition-transform duration-175 ease-[cubic-bezier(0.34,2.2,0.64,1)]",
                             item.offset,
                             i === currentButtonIndex ? "scale-[1.2] -rotate-2" : "scale-100 rotate-0",
                         ].join(" ")}
                     >
-                        {/* {item.label} */}
                         <Flashy
                             active={i === currentButtonIndex}
                             colors={["#ff0022", "#1cfeff"]}
                             jitter={{ x: 30, y: 40 }}
                             scale={[1.5, 1]}
+                            pop={[2.5, 0.3]}
+                            popDuration={100}
                             layer="over"
                             shapeBlendMode="multiply"
                             blendMode="difference"

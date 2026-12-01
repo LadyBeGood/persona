@@ -20,9 +20,9 @@ function Background() {
             </div>
 
             {/* Art */}
-            {/* <div className="w-full absolute aspect-video grid place-items-center brightness-111">
+            <div className="w-full absolute aspect-video grid place-items-center brightness-111">
                 <img src="./removed.png" className="object-cover w-full" alt="" />
-            </div> */}
+            </div>
         </>
     )
 }
@@ -228,7 +228,7 @@ export default function Home() {
     return (
         <>
             <Background />
-            {/* <Foreground isConfirmDialogOpen={isConfirmDialogOpen} setIsConfirmDialogOpen={setIsConfirmDialogOpen} /> */}
+            <Foreground isConfirmDialogOpen={isConfirmDialogOpen} setIsConfirmDialogOpen={setIsConfirmDialogOpen} />
             <Confirm isOpen={isConfirmDialogOpen} setIsOpen={setIsConfirmDialogOpen} options={options} />
         </>
     )

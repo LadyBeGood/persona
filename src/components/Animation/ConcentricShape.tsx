@@ -66,7 +66,7 @@ export default function ({
                                     // animationPlayState: "paused",
                                     fill: i % 2 === 0 ? dark : light,
                                     transformOrigin: "center",
-                                    animation: `shrink-${direction} ${ITERATION_DURATION_MS}ms linear infinite paused`,
+                                    animation: `shrink-${direction} ${ITERATION_DURATION_MS}ms linear infinite `,
                                     animationDelay: `${-(slot / NUMBER_OF_STAR_SPRITES) * ITERATION_DURATION_MS}ms`,
                                 }}
                             />

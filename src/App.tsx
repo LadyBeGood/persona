@@ -1,5 +1,5 @@
 import { createRoot } from "react-dom/client"
-import { BrowserRouter, Routes, Route } from "react-router"
+import { Routes, Route, HashRouter } from "react-router"
 
 import Home from "./routes/Home";
 import About from "./routes/About";
@@ -12,7 +12,7 @@ import Layout from "./components/Layout";
 
 export function App() {
     return (
-        <BrowserRouter>
+        <HashRouter>
             <Routes>
                 <Route element={<Layout />}>
                     <Route index element={<Home />} />
@@ -22,7 +22,7 @@ export function App() {
                     <Route path="/contact" element={<Contact />} />
                 </Route>
             </Routes>
-        </BrowserRouter>
+        </HashRouter>
     )
 }
 

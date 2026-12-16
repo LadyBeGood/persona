@@ -35,6 +35,7 @@ export function Options({ options }: { options: ConfirmOption[] }) {
                 event.preventDefault();
                 setActiveIdx((current) => Math.max(current - 1, 0));
                 break;
+            case " ":
             case "Enter": {
                 event.preventDefault();
                 options[activeIdx].action();

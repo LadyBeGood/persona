@@ -267,7 +267,7 @@ export default function Home() {
         {
             label: "Yes",
             action: () => {
-                window.open("/Utkarsh_Kumar_Frontend_Developer_Resume.pdf", "_blank", "noopener,noreferrer");
+                window.open("./Utkarsh_Kumar_Frontend_Developer_Resume.pdf", "_blank", "noopener,noreferrer");
                 setIsConfirmDialogOpen(false);
             }
         },

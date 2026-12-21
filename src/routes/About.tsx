@@ -5,11 +5,11 @@ import { useNavigate } from "react-router";
 function Background() {
     return (
         <>
-            <div className="w-100 h-100 bg-(--persona-white) absolute">
+            {/* <div className="w-250 h-176 bg-(--persona-white) absolute  -rotate-15 translate-x-48.5">
 
-            </div>
-            <div className="w-full absolute aspect-video grid place-items-center">
-                <img src="./HEROTEX/about.png" className="object-cover w-full" alt="" />
+            </div> */}
+            <div className="w-full absolute aspect-video grid place-items-center opacity-30">
+                <img src="./HEROTEX/aboutcrp2.png" className="object-cover w-full" alt="" />
             </div>
         </>
     )

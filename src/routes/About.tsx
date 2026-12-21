@@ -5,8 +5,11 @@ import { useNavigate } from "react-router";
 function Background() {
     return (
         <>
+            <div className="w-100 h-100 bg-(--persona-white) absolute">
+
+            </div>
             <div className="w-full absolute aspect-video grid place-items-center">
-                <img src="./backgrounds/Assets/Items.png" className="object-cover w-full" alt="" />
+                <img src="./HEROTEX/about.png" className="object-cover w-full" alt="" />
             </div>
         </>
     )
@@ -36,6 +39,11 @@ function Foreground() {
             }}
             className="w-full h-full z-100"
         >
+            {/* Hi, I’m Utkarsh Kumar, a frontend developer working mostly with TypeScript, React, and Svelte. I care a lot about how things feel on a phone, so I build mobile-first and like making PWAs that feel like real apps instead of shrunk-down websites.
+
+            Outside of coding, I’m into language design and building my own programming language as a hobby.
+
+            I’m currently studying BCA at IGNOU and looking for a frontend job or internship opportunity. */}
 
         </div>
     )

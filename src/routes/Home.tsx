@@ -16,7 +16,7 @@ function Background() {
                 style={{ mask: "linear-gradient(-71.8deg, #fff 49.5%, transparent 0) top right" }}
             >
                 {/* <ConcentricStarAnimationBackground /> */}
-                <ConcentricMixedAnimationBackground />
+                {/* <ConcentricMixedAnimationBackground /> */}
             </div>
 
             {/* Art */}

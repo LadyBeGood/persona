@@ -1,17 +1,40 @@
 import { useEffect, useRef } from "react"
 import { useNavigate } from "react-router";
-
+import ConcentricStarAnimationBackground from "../components/Animation/ConcentricShapeBackgrounds/Star"
 
 function Background() {
     return (
-        <>
-            {/* <div className="w-250 h-176 bg-(--persona-white) absolute  -rotate-15 translate-x-48.5">
+        /* Trick: clip-path makes this a backdrop root, so backdrop-invert only inverts what's inside, not the page behind. */
+        <div className="w-full aspect-video relative  isolate overflow-hidden [clip-path:inset(0)] opacity40">
+            <div className="w-250 h-176 bg-(--persona-white) absolute -rotate-15 top-[9%] left-[30%]" />
 
-            </div> */}
-            <div className="w-full absolute aspect-video grid place-items-center opacity-30">
+            {/* <ConcentricStarAnimationBackground /> */}
+            <div
+                className="w-full absolute aspect-video overflow-hidden"
+                style={{ mask: "linear-gradient(-67.25deg, transparent 53%, white 0) top left" }}
+
+                // For debugging
+                // style={{ background: "linear-gradient(-67.25deg, red 53%, blue 0) top left" }}
+            >
+                <ConcentricStarAnimationBackground />
+            </div>
+
+            <div className="absolute w-100 h-100 bg-red-00 left-[62%] top-[21%] text-2xl indent-10 space-y-5">
+                <p className="scale-x-[1.15]">
+                    Hi, I'm Utkarsh Kumar, a frontend developer working mostly with React, TypeScript, and TailwindCSS. I care a lot about how things feel on a phone, so I build mobile-first and like making PWAs that feel like real apps.
+                </p>
+                
+                <p className="scale-x-[1.15]">
+                    I'm currently studying BCA at IGNOU and looking for a frontend job or internship opportunity.
+                </p>
+            </div>
+            <div className="w-full absolute aspect-video grid place-items-center">
                 <img src="./HEROTEX/aboutcrp2.png" className="object-cover w-full" alt="" />
             </div>
-        </>
+
+            <div className="absolute rotate-[22.8deg] w-[1000%] h-[1000%] left-[-18%]  backdrop-invert z-10 pointer-events-none border-7 border-(--persona-white)" />
+            <div className="absolute rotate-[59.4deg] w-[1000%] h-[1000%] left-[-200%] top-[378%]  backdrop-invert bg-transparent z-11 pointer-events-none border-7 border-(--persona-white)" />
+        </div>
     )
 }
 
@@ -37,13 +60,9 @@ function Foreground() {
                 
                 console.log(event.key)
             }}
-            className="w-full h-full z-100"
+            className="w-full h-full z-100 absolute text-white"
         >
-            {/* Hi, I’m Utkarsh Kumar, a frontend developer working mostly with TypeScript, React, and Svelte. I care a lot about how things feel on a phone, so I build mobile-first and like making PWAs that feel like real apps instead of shrunk-down websites.
-
-            Outside of coding, I’m into language design and building my own programming language as a hobby.
-
-            I’m currently studying BCA at IGNOU and looking for a frontend job or internship opportunity. */}
+            
 
         </div>
     )

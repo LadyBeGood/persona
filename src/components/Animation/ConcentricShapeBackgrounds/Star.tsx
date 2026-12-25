@@ -18,7 +18,7 @@ export default function () {
             <ConcentricStarAnimation direction="outwards" className="w-[30%] left-[11%] top-[-22%] rotate-10" />
             <ConcentricStarAnimation direction="inwards" className="w-[30%] left-[38%] top-[-20%] rotate-10" />
             <ConcentricStarAnimation direction="inwards" className="w-[26.5%] left-[28.5%] top-[-20%] -rotate-5" />
-            <ConcentricStarAnimation direction="outwards" className="w-[25%] left-[38%] top-[5%] -rotate-5" />
+            <ConcentricStarAnimation direction="outwards" className="w-[26%] left-[37%] top-[4%] -rotate-5" />
 
             <ConcentricStarAnimation direction="outwards" className="w-[21%] left-[-7%] top-[50%] rotate-40" dark="var(--persona-grey)" />
             <ConcentricStarAnimation direction="outwards" className="w-[23%] left-[-8%] top-[30%] -rotate-10" />

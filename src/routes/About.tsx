@@ -19,7 +19,7 @@ function Background() {
                 <ConcentricStarAnimationBackground />
             </div>
 
-            <div className="absolute w-100 h-100 bg-red-00 left-[62%] top-[21%] text-2xl indent-10 space-y-5">
+            <div className="absolute z-11 text-(--persona-white) w-100 h-100 bg-red-00 left-[62%] top-[21%] text-2xl indent-10 space-y-5">
                 <p className="scale-x-[1.15]">
                     Hi, I'm Utkarsh Kumar, a frontend developer working mostly with React, TypeScript, and TailwindCSS. I care a lot about how things feel on a phone, so I build mobile-first and like making PWAs that feel like real apps.
                 </p>
@@ -28,12 +28,19 @@ function Background() {
                     I'm currently studying BCA at IGNOU and looking for a frontend job or internship opportunity.
                 </p>
             </div>
+
             <div className="w-full absolute aspect-video grid place-items-center">
-                <img src="./HEROTEX/aboutcrp2.png" className="object-cover w-full" alt="" />
+                <img src="./HEROTEX/aboutlvl.png" className="object-cover w-full" alt="" />
             </div>
 
-            <div className="absolute rotate-[22.8deg] w-[1000%] h-[1000%] left-[-18%]  backdrop-invert z-10 pointer-events-none border-7 border-(--persona-white)" />
-            <div className="absolute rotate-[59.4deg] w-[1000%] h-[1000%] left-[-200%] top-[378%]  backdrop-invert bg-transparent z-11 pointer-events-none border-7 border-(--persona-white)" />
+            <div 
+                style={{ backdropFilter: "invert(1) brightness(0.816)" }}
+                className="absolute rotate-[22.8deg] w-[1000%] h-[1000%] left-[-18%] z-10 pointer-events-none border-7 border-(--persona-light-grey)" 
+            />
+            <div 
+                style={{ backdropFilter: "invert(1) brightness(0.816)" }}
+                className="absolute rotate-[59.4deg] w-[1000%] h-[1000%] left-[-200%] top-[378%] bg-transparent z-11 pointer-events-none border-7 border-(--persona-light-grey)" 
+            />
         </div>
     )
 }

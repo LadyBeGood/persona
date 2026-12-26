@@ -6,7 +6,7 @@ function Background() {
     return (
         /* Trick: clip-path makes this a backdrop root, so backdrop-invert only inverts what's inside, not the page behind. */
         <div className="w-full aspect-video relative  isolate overflow-hidden [clip-path:inset(0)] opacity40">
-            <div className="w-250 h-176 bg-(--persona-white) absolute -rotate-15 top-[9%] left-[30%]" />
+            <div className="w-[65.104%] h-[81.48%] bg-(--persona-white) absolute -rotate-15 top-[9%] left-[30%]" />
 
             {/* <ConcentricStarAnimationBackground /> */}
             <div
@@ -36,6 +36,10 @@ function Background() {
             <div 
                 style={{ backdropFilter: "invert(1) brightness(0.816)" }}
                 className="absolute rotate-[22.8deg] w-[1000%] h-[1000%] left-[-18%] z-10 pointer-events-none border-7 border-(--persona-light-grey)" 
+            />
+            <div 
+                style={{ backdropFilter: "brightness(0)" }}
+                className="absolute rotate-75 w-[1000%] h-[1000%] left-[-200%] top-[399.06%] bg-transparent z-11 pointer-events-none" 
             />
             <div 
                 style={{ backdropFilter: "invert(1) brightness(0.816)" }}

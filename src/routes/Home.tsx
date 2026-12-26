@@ -16,7 +16,7 @@ function Background() {
                 style={{ mask: "linear-gradient(-71.8deg, #fff 49.5%, transparent 0) top right" }}
             >
                 {/* <ConcentricStarAnimationBackground /> */}
-                {/* <ConcentricMixedAnimationBackground /> */}
+                <ConcentricMixedAnimationBackground />
             </div>
 
             {/* Art */}
@@ -71,9 +71,11 @@ export function Options({ isConfirmDialogOpen, setIsConfirmDialogOpen }: Options
 
     function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
         const count = buttonMetadatas.length;
-
+        console.log(event.key);
         switch (event.key) {
             case "ArrowDown":
+            case "s":
+            case "S":
                 event.preventDefault();
                 setCurrentButtonIndex((current) => {
                     if (current >= count - 1) {
@@ -83,6 +85,8 @@ export function Options({ isConfirmDialogOpen, setIsConfirmDialogOpen }: Options
                 });
                 break;
             case "ArrowUp":
+            case "w":
+            case "W":
                 event.preventDefault();
                 setCurrentButtonIndex((current) => {
                     if (current <= 0) {
